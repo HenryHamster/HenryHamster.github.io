@@ -25,7 +25,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       type: 'article',
       title: writeup.title,
       description: writeup.summary,
-      publishedTime: `${writeup.date}T00:00:00.000Z`,
       images: [],
     },
     twitter: {
@@ -50,8 +49,6 @@ export default async function WriteupPage({ params }: PageProps) {
           <h1>{writeup.title}</h1>
           <p className="article-summary">{writeup.summary}</p>
           <div className="article-meta">
-            <time dateTime={writeup.date}>{writeup.date}</time>
-            <span aria-hidden="true">·</span>
             <span>{writeup.readingMinutes} min read</span>
             {writeup.links.map((link) => (
               <span key={link.url}>

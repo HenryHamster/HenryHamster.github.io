@@ -1,6 +1,6 @@
 ---
 title: Intro & Motivations
-summary: Nov. 2nd 2026
+summary: Who I am and what I'm working on.
 date: '2026-11-02'
 draft: false
 ---

@@ -12,7 +12,6 @@ export default function Home() {
         <ol className="writing-list">
           {writeups.map((writeup) => (
             <li key={writeup.slug}>
-              <time dateTime={writeup.date}>{writeup.date}</time>
               <div>
                 <a
                   className="writing-title"
