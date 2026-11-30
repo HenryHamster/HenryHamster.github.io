@@ -20,7 +20,7 @@ Specifically some questions that interest me:
 - Improving use of priors for training RL algorithms.
 - Dynamically-expandable neural networks.
 
-If my work interests you, please feel free to reach out.
+If my work interests you, please feel free to reach out at lihuans [at] berkeley [dot] edu.
 
 
 
