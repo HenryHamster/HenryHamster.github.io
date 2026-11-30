@@ -1,7 +1,7 @@
 ---
 title: Training VLAs without visual detail (using vision encoders)
 summary: Maybe if visual fidelity was expensive.
-date: '2026-11-30'
+date: '2026-11-28'
 draft: false
 ---
 **TL;DR: You can finetune VLAs using low fidelity scenes by abstracting away visual detail w/ visual encoders. 40/40 after only finetuning on collision geometry.**
