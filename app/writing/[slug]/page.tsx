@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/components/site-header';
+import { TocSpy } from '@/components/toc-spy';
 import { getPublishedWriteups, getWriteup } from '@/lib/writeups';
 
 type PageProps = {
@@ -41,47 +42,47 @@ export default async function WriteupPage({ params }: PageProps) {
   const writeup = getWriteup(slug);
   if (!writeup) notFound();
 
+  const hasToc = writeup.headings.length >= 2;
+
   return (
     <div className="article-shell">
       <SiteHeader />
-      <main>
+      <main className={`article-grid${hasToc ? '' : ' article-grid-single'}`}>
         <header className="article-header">
           <h1>{writeup.title}</h1>
           <p className="article-summary">{writeup.summary}</p>
-          <div className="article-meta">
-            <span>{writeup.readingMinutes} min read</span>
-            {writeup.links.map((link) => (
-              <span key={link.url}>
-                <span aria-hidden="true">·</span>{' '}
-                <a href={link.url} rel="noreferrer" target="_blank">
-                  {link.label}
-                </a>
-              </span>
-            ))}
-          </div>
+          {writeup.links.length ? (
+            <div className="article-meta">
+              {writeup.links.map((link, index) => (
+                <span key={link.url}>
+                  {index ? <span aria-hidden="true">· </span> : null}
+                  <a href={link.url} rel="noreferrer" target="_blank">
+                    {link.label}
+                  </a>
+                </span>
+              ))}
+            </div>
+          ) : null}
         </header>
 
-        <div
-          className={`article-layout${writeup.headings.length < 2 ? ' article-layout-single' : ''}`}
-        >
-          <article
-            className="article-body"
-            dangerouslySetInnerHTML={{ __html: writeup.html }}
-          />
+        <article
+          className="article-body"
+          dangerouslySetInnerHTML={{ __html: writeup.html }}
+        />
 
-          {writeup.headings.length >= 2 ? (
-            <aside className="article-toc" aria-label="On this page">
-              <p>On this page</p>
-              <ol>
-                {writeup.headings.map((heading) => (
-                  <li className={`toc-depth-${heading.depth}`} key={heading.id}>
-                    <a href={`#${heading.id}`}>{heading.text}</a>
-                  </li>
-                ))}
-              </ol>
-            </aside>
-          ) : null}
-        </div>
+        {hasToc ? (
+          <aside className="article-toc" aria-label="On this page">
+            <p>On this page</p>
+            <ol>
+              {writeup.headings.map((heading) => (
+                <li className={`toc-depth-${heading.depth}`} key={heading.id}>
+                  <a href={`#${heading.id}`}>{heading.text}</a>
+                </li>
+              ))}
+            </ol>
+            <TocSpy />
+          </aside>
+        ) : null}
 
         <footer className="article-footer">
           <a href="/">← All writing</a>
