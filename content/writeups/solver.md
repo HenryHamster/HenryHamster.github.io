@@ -1,11 +1,14 @@
 ---
 title: Perfect solutions for 3-p Leduc Poker (and more)
 summary: >-
-  results of experimentation off solver research @ ICON Lab. Credits to Ryan
-  Park, Prof. Negar Mehr, and Prof. David Fridovich-Keil
+  First exact solutions for three-player Leduc poker in 430 seconds on one CPU
+  thread.
 date: '2026-11-29'
 draft: false
+featured: true
 ---
+Results of experimentation off solver research @ ICON Lab. Credits to Ryan Park, Prof. Negar Mehr, and Prof. David Fridovich-Keil.
+
 **TL;DR:** First exact solutions for three-player Leduc poker, computed in 430 seconds on one CPU thread. See [Dataset](#dataset).
 
 ## Intro / Background
@@ -41,7 +44,7 @@ Gain defined as gain from unilateral deviation. 
 
 Times are on one CPU thread (AMD Ryzen 7 9800X3D) also under additional load, one run. 
 
-![Three-player Leduc: largest best-response gain over time](/images/uploads/6faf9596-fc0c-4519-97f2-38e3f3b5f290.png "Three-player Leduc, one CPU thread, same machine, one run each. CFR and CFR+ are OpenSpiel's C++ solvers. Dashed line: best published value (Li & Huang 2026, 65,536 iterations; no time reported).")
+![Three-player Leduc: largest best-response gain over time](/images/uploads/6faf9596-fc0c-4519-97f2-38e3f3b5f290.png "Three-player Leduc, one CPU thread, same machine, one run each. CFR and CFR+ are OpenSpiel's C++ solvers. Dashed line: best published value (Li &amp; Huang 2026, 65,536 iterations; no time reported).")
 
 ## Dataset
 

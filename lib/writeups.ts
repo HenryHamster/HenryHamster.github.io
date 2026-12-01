@@ -22,6 +22,7 @@ export type Writeup = {
   date: string;
   summary: string;
   draft: boolean;
+  featured: boolean;
   links: WriteupLink[];
   readingMinutes: number;
   headings: WriteupHeading[];
@@ -33,6 +34,7 @@ type Frontmatter = {
   date?: unknown;
   summary?: unknown;
   draft?: unknown;
+  featured?: unknown;
   links?: unknown;
 };
 
@@ -192,6 +194,7 @@ function parseWriteup(file: string, source: string): Writeup {
     date,
     summary,
     draft: frontmatter.draft === true,
+    featured: frontmatter.featured === true,
     links: parseLinks(frontmatter.links, file),
     readingMinutes: Math.max(1, Math.ceil(words / 220)),
     headings,

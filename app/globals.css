@@ -99,6 +99,11 @@ a:hover {
   text-decoration: none;
 }
 
+.featured-star {
+  margin-left: 6px;
+  color: var(--muted);
+}
+
 .writing-list p {
   margin: 4px 0 0;
   color: var(--muted);

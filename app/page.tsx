@@ -19,6 +19,11 @@ export default function Home() {
                 >
                   {writeup.title}
                 </a>
+                {writeup.featured ? (
+                  <span className="featured-star" aria-hidden="true">
+                    ★
+                  </span>
+                ) : null}
                 {writeup.summary ? <p>{writeup.summary}</p> : null}
               </div>
             </li>
