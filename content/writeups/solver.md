@@ -1,5 +1,5 @@
 ---
-title: Perfect solutions for 3-p Leduc (and more)
+title: Perfect solutions for 3-p Leduc Poker (and more)
 summary: >-
   results of experimentation off solver research @ ICON Lab. Credits to Ryan
   Park, Prof. Negar Mehr, and Prof. David Fridovich-Keil
