@@ -1,7 +1,7 @@
 ---
 title: Intro & Motivations
 summary: Who I am and what I'm working on.
-date: '2026-11-02'
+date: '2026-11-01'
 draft: false
 ---
 Hi, my name is Henry. 
