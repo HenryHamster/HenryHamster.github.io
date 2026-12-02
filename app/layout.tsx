@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import 'katex/dist/katex.min.css';
 import './globals.css';
-import { siteConfig } from '@/lib/site';
+import { feedAlternates, siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
+  alternates: feedAlternates,
   verification: {
     google: 'De3zFtiOIktr1HfW_ejLnQrO3NgHE7mALxhj5X3CqAU',
     other: { 'msvalidate.01': 'C6F5F3E5DC541A3EEF6E58340A6D8F2D' },
@@ -35,7 +36,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        {siteConfig.goatcounterCode ? (
+          <script
+            async
+            data-goatcounter={`https://${siteConfig.goatcounterCode}.goatcounter.com/count`}
+            src="https://gc.zgo.at/count.js"
+          />
+        ) : null}
+      </body>
     </html>
   );
 }

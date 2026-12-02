@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/components/site-header';
 import { TocSpy } from '@/components/toc-spy';
+import { feedAlternates } from '@/lib/site';
 import { getPublishedWriteups, getWriteup } from '@/lib/writeups';
 
 type PageProps = {
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: writeup.title,
     description: writeup.summary,
-    alternates: { canonical: `/writing/${writeup.slug}` },
+    alternates: { ...feedAlternates, canonical: `/writing/${writeup.slug}` },
     openGraph: {
       type: 'article',
       url: `/writing/${writeup.slug}`,

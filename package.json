@@ -7,7 +7,7 @@
   },
   "scripts": {
     "dev": "vinext dev",
-    "build": "node scripts/build-sitemap.mjs && vinext build",
+    "build": "node scripts/build-site-files.mjs && vinext build",
     "start": "vinext start",
     "lint": "eslint . --ignore-pattern out --ignore-pattern .next",
     "typecheck": "tsc --noEmit",
