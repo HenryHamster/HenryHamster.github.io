@@ -4,7 +4,7 @@ export const siteConfig = {
   description: 'Writing and results.',
   githubUrl: 'https://github.com/HenryHamster',
   // GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no visitor counting.
-  goatcounterCode: '',
+  goatcounterCode: 'henryhamster',
 } as const;
 
 // Lets feed readers find /feed.xml from any page. Pages that set their own
