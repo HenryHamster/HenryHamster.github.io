@@ -61,3 +61,5 @@ Times are on one CPU thread (AMD Ryzen 7 9800X3D) also under additional load, on
 2.  M. Lanctot. Further Developments of Extensive-Form Replicator Dynamics using the Sequence-Form Representation. AAMAS 2014.
 3.  D. Szafron, R. Gibson and N. Sturtevant. A Parameterized Family of Equilibrium Profiles for Three-Player Kuhn Poker. AAMAS 2013.
 4.  G. C. Rhoads and L. Bartholdi. Computer Solution to the Game of Pure Strategy. Games 3(4):150-156, 2012.
+
+Update: Added 6 more games.
