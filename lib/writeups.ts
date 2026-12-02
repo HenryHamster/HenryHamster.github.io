@@ -23,6 +23,7 @@ export type Writeup = {
   summary: string;
   draft: boolean;
   featured: boolean;
+  image?: string;
   links: WriteupLink[];
   readingMinutes: number;
   headings: WriteupHeading[];
@@ -181,6 +182,8 @@ function parseWriteup(file: string, source: string): Writeup {
     }
   }
 
+  const image = content.match(/!\[[^\]]*\]\((\/[^)\s]+)/)?.[1];
+
   const words = content
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/<[^>]+>/g, ' ')
@@ -195,6 +198,7 @@ function parseWriteup(file: string, source: string): Writeup {
     summary,
     draft: frontmatter.draft === true,
     featured: frontmatter.featured === true,
+    image,
     links: parseLinks(frontmatter.links, file),
     readingMinutes: Math.max(1, Math.ceil(words / 220)),
     headings,

@@ -19,20 +19,24 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const writeup = getWriteup(slug);
   if (!writeup) return {};
 
+  const images = writeup.image ? [writeup.image] : [];
+
   return {
     title: writeup.title,
     description: writeup.summary,
+    alternates: { canonical: `/writing/${writeup.slug}` },
     openGraph: {
       type: 'article',
+      url: `/writing/${writeup.slug}`,
       title: writeup.title,
       description: writeup.summary,
-      images: [],
+      images,
     },
     twitter: {
-      card: 'summary',
+      card: writeup.image ? 'summary_large_image' : 'summary',
       title: writeup.title,
       description: writeup.summary,
-      images: [],
+      images,
     },
   };
 }
