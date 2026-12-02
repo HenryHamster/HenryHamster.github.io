@@ -5,7 +5,10 @@ import { siteConfig } from '@/lib/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
-  verification: { google: 'De3zFtiOIktr1HfW_ejLnQrO3NgHE7mALxhj5X3CqAU' },
+  verification: {
+    google: 'De3zFtiOIktr1HfW_ejLnQrO3NgHE7mALxhj5X3CqAU',
+    other: { 'msvalidate.01': 'C6F5F3E5DC541A3EEF6E58340A6D8F2D' },
+  },
   title: {
     default: siteConfig.name,
     template: `%s · ${siteConfig.name}`,
