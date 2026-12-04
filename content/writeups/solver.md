@@ -6,6 +6,20 @@ summary: >-
 date: '2026-11-29'
 draft: false
 featured: true
+seoTitle: 'Perfect solutions for 3-player Leduc poker: exact Nash equilibria'
+seoDescription: >-
+  First exact Nash equilibrium solutions for three-player Leduc poker, computed
+  in 430 seconds on one CPU thread. Downloadable strategies for 3- to 7-player
+  Kuhn, Leduc, Goofspiel and other games, verified with OpenSpiel.
+keywords:
+  - three-player Leduc poker
+  - 3-player Leduc poker solution
+  - exact Nash equilibrium
+  - multiplayer poker equilibrium
+  - Kuhn poker
+  - Goofspiel
+  - OpenSpiel
+  - game solver
 ---
 Results of experimentation off solver research @ ICON Lab. Credits to Ryan Park, Prof. Negar Mehr, and Prof. David Fridovich-Keil.
 

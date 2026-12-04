@@ -23,6 +23,11 @@ export type Writeup = {
   summary: string;
   draft: boolean;
   featured: boolean;
+  // Search-only fields: used in the page's <title>, meta description and structured data,
+  // never shown in the page body. Fall back to title/summary when absent.
+  seoTitle?: string;
+  seoDescription?: string;
+  keywords: string[];
   image?: string;
   links: WriteupLink[];
   readingMinutes: number;
@@ -37,6 +42,9 @@ type Frontmatter = {
   draft?: unknown;
   featured?: unknown;
   links?: unknown;
+  seoTitle?: unknown;
+  seoDescription?: unknown;
+  keywords?: unknown;
 };
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -141,6 +149,18 @@ function parseLinks(value: unknown, file: string): WriteupLink[] {
   });
 }
 
+function optionalString(value: unknown, field: string, file: string) {
+  return value == null ? undefined : requiredString(value, field, file);
+}
+
+function parseKeywords(value: unknown, file: string): string[] {
+  if (value == null) return [];
+  if (!Array.isArray(value)) {
+    throw new Error(`${file}: frontmatter field "keywords" must be a list`);
+  }
+  return value.map((item, index) => requiredString(item, `keywords[${index}]`, file));
+}
+
 function filenameSlug(file: string) {
   return file
     .split('/')
@@ -198,6 +218,9 @@ function parseWriteup(file: string, source: string): Writeup {
     summary,
     draft: frontmatter.draft === true,
     featured: frontmatter.featured === true,
+    seoTitle: optionalString(frontmatter.seoTitle, 'seoTitle', file),
+    seoDescription: optionalString(frontmatter.seoDescription, 'seoDescription', file),
+    keywords: parseKeywords(frontmatter.keywords, file),
     image,
     links: parseLinks(frontmatter.links, file),
     readingMinutes: Math.max(1, Math.ceil(words / 220)),

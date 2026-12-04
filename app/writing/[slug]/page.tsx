@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { SiteHeader } from '@/components/site-header';
 import { TocSpy } from '@/components/toc-spy';
-import { feedAlternates } from '@/lib/site';
+import { feedAlternates, siteConfig } from '@/lib/site';
 import { getPublishedWriteups, getWriteup } from '@/lib/writeups';
 
 type PageProps = {
@@ -21,22 +21,25 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!writeup) return {};
 
   const images = writeup.image ? [writeup.image] : [];
+  const title = writeup.seoTitle ?? writeup.title;
+  const description = writeup.seoDescription ?? writeup.summary;
 
   return {
-    title: writeup.title,
-    description: writeup.summary,
+    title,
+    description,
+    keywords: writeup.keywords.length ? writeup.keywords : undefined,
     alternates: { ...feedAlternates, canonical: `/writing/${writeup.slug}` },
     openGraph: {
       type: 'article',
       url: `/writing/${writeup.slug}`,
-      title: writeup.title,
-      description: writeup.summary,
+      title,
+      description,
       images,
     },
     twitter: {
       card: writeup.image ? 'summary_large_image' : 'summary',
-      title: writeup.title,
-      description: writeup.summary,
+      title,
+      description,
       images,
     },
   };
@@ -48,9 +51,27 @@ export default async function WriteupPage({ params }: PageProps) {
   if (!writeup) notFound();
 
   const hasToc = writeup.headings.length >= 2;
+  const url = `${siteConfig.url}/writing/${writeup.slug}`;
+  // Structured data so search engines and AI search tools read the post as an article on its topic.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'TechArticle',
+    headline: writeup.title,
+    alternativeHeadline: writeup.seoTitle,
+    description: writeup.seoDescription ?? writeup.summary,
+    keywords: writeup.keywords.length ? writeup.keywords.join(', ') : undefined,
+    url,
+    mainEntityOfPage: url,
+    image: writeup.image ? `${siteConfig.url}${writeup.image}` : undefined,
+    author: { '@type': 'Person', name: siteConfig.name, url: siteConfig.url },
+  };
 
   return (
     <div className="article-shell">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <SiteHeader />
       <main className={`article-grid${hasToc ? '' : ' article-grid-single'}`}>
         <header className="article-header">
