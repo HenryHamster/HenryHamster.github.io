@@ -79,11 +79,14 @@ export default async function WriteupPage({ params }: PageProps) {
         license: writeup.datasetLicense,
         isAccessibleForFree: true,
         creator: author,
-        distribution: {
-          '@type': 'DataDownload',
-          contentUrl: writeup.datasetUrl,
-          encodingFormat: 'text/html',
-        },
+        // A GitHub repo downloads as a zip of its default branch.
+        distribution: writeup.datasetUrl.startsWith('https://github.com/')
+          ? {
+              '@type': 'DataDownload',
+              contentUrl: `${writeup.datasetUrl}/archive/HEAD.zip`,
+              encodingFormat: 'application/zip',
+            }
+          : undefined,
       }
     : undefined;
   const jsonLd = dataset ? [article, dataset] : article;

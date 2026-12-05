@@ -14,18 +14,18 @@ export const metadata: Metadata = {
     default: siteConfig.name,
     template: `%s · ${siteConfig.name}`,
   },
-  description: siteConfig.description,
+  description: siteConfig.searchDescription,
   authors: [{ name: siteConfig.legalName, url: siteConfig.url }],
   openGraph: {
     type: 'website',
     title: siteConfig.name,
-    description: siteConfig.description,
+    description: siteConfig.searchDescription,
     images: [],
   },
   twitter: {
     card: 'summary',
     title: siteConfig.name,
-    description: siteConfig.description,
+    description: siteConfig.searchDescription,
     images: [],
   },
 };

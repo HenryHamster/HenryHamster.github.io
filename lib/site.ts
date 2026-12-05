@@ -4,6 +4,9 @@ export const siteConfig = {
   legalName: 'Li-huan Shen',
   url: 'https://henryhamster.github.io',
   description: 'Writing and results.',
+  // Search-only description for the homepage meta tags (not shown on the page).
+  searchDescription:
+    'Writing and results by Henry (Li-huan Shen): exact Nash equilibria for 3-player Leduc poker and other multiplayer games, and machine learning training methods.',
   githubUrl: 'https://github.com/HenryHamster',
   // GoatCounter site code (the "xyz" in xyz.goatcounter.com). Empty = no visitor counting.
   goatcounterCode: 'henryhamster',
