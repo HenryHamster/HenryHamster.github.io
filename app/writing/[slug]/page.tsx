@@ -53,7 +53,8 @@ export default async function WriteupPage({ params }: PageProps) {
   const hasToc = writeup.headings.length >= 2;
   const url = `${siteConfig.url}/writing/${writeup.slug}`;
   // Structured data so search engines and AI search tools read the post as an article on its topic.
-  const jsonLd = {
+  const author = { '@type': 'Person', name: siteConfig.legalName, alternateName: siteConfig.name, url: siteConfig.url, sameAs: [siteConfig.githubUrl] };
+  const article = {
     '@context': 'https://schema.org',
     '@type': 'TechArticle',
     headline: writeup.title,
@@ -63,8 +64,29 @@ export default async function WriteupPage({ params }: PageProps) {
     url,
     mainEntityOfPage: url,
     image: writeup.image ? `${siteConfig.url}${writeup.image}` : undefined,
-    author: { '@type': 'Person', name: siteConfig.name, url: siteConfig.url },
+    author,
   };
+  // Posts that publish data also describe it as a Dataset, which Google Dataset Search indexes.
+  const dataset = writeup.datasetUrl
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Dataset',
+        name: writeup.seoTitle ?? writeup.title,
+        description: writeup.seoDescription ?? writeup.summary,
+        keywords: writeup.keywords.length ? writeup.keywords : undefined,
+        url,
+        sameAs: writeup.datasetUrl,
+        license: writeup.datasetLicense,
+        isAccessibleForFree: true,
+        creator: author,
+        distribution: {
+          '@type': 'DataDownload',
+          contentUrl: writeup.datasetUrl,
+          encodingFormat: 'text/html',
+        },
+      }
+    : undefined;
+  const jsonLd = dataset ? [article, dataset] : article;
 
   return (
     <div className="article-shell">

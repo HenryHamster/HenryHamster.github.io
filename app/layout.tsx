@@ -15,6 +15,7 @@ export const metadata: Metadata = {
     template: `%s · ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  authors: [{ name: siteConfig.legalName, url: siteConfig.url }],
   openGraph: {
     type: 'website',
     title: siteConfig.name,

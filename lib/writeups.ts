@@ -28,6 +28,8 @@ export type Writeup = {
   seoTitle?: string;
   seoDescription?: string;
   keywords: string[];
+  datasetUrl?: string;
+  datasetLicense?: string;
   image?: string;
   links: WriteupLink[];
   readingMinutes: number;
@@ -45,6 +47,8 @@ type Frontmatter = {
   seoTitle?: unknown;
   seoDescription?: unknown;
   keywords?: unknown;
+  datasetUrl?: unknown;
+  datasetLicense?: unknown;
 };
 
 const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
@@ -221,6 +225,8 @@ function parseWriteup(file: string, source: string): Writeup {
     seoTitle: optionalString(frontmatter.seoTitle, 'seoTitle', file),
     seoDescription: optionalString(frontmatter.seoDescription, 'seoDescription', file),
     keywords: parseKeywords(frontmatter.keywords, file),
+    datasetUrl: optionalString(frontmatter.datasetUrl, 'datasetUrl', file),
+    datasetLicense: optionalString(frontmatter.datasetLicense, 'datasetLicense', file),
     image,
     links: parseLinks(frontmatter.links, file),
     readingMinutes: Math.max(1, Math.ceil(words / 220)),

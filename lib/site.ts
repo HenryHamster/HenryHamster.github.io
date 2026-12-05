@@ -1,5 +1,7 @@
 export const siteConfig = {
   name: 'Henry',
+  // Legal name: search-only (author meta tag, structured data, llms.txt). Not shown on the page.
+  legalName: 'Li-huan Shen',
   url: 'https://henryhamster.github.io',
   description: 'Writing and results.',
   githubUrl: 'https://github.com/HenryHamster',

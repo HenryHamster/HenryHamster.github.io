@@ -1,0 +1,14 @@
+# Henry
+
+> Writing and results by Henry (Li-huan Shen, github.com/HenryHamster) on game solving, machine learning and training methods.
+
+## Posts
+
+- [Zero-state 2-bit training](https://henryhamster.github.io/writing/2bit): improving stochastic rounding
+- [KANs](https://henryhamster.github.io/writing/kan): Injecting physical priors into networks through linear projection.
+- [Perfect solutions for 3-p Leduc Poker (and more)](https://henryhamster.github.io/writing/solver): First exact Nash equilibrium solutions for three-player Leduc poker, computed in 430 seconds on one CPU thread. Downloadable strategies for 3- to 7-player Kuhn, Leduc, Goofspiel and other games, verified with OpenSpiel. Data: https://github.com/HenryHamster/equilibria
+- [Training VLAs without visual detail (using vision encoders)](https://henryhamster.github.io/writing/vla-encoder): Maybe if visual fidelity was expensive.
+- [A Naive Method for Preventing Naive Abliteration](https://henryhamster.github.io/writing/naive-abliteration-prevention): Sine layers make simple refusal-removal edits less effective and models less capable.
+- [Minecraft PvP](https://henryhamster.github.io/writing/minecraft-duels): Supervised learning with inverse labeling
+- [Expanding networks](https://henryhamster.github.io/writing/assumptions): Exposition about DENNs (even if they are bad).
+- [Intro & Motivations](https://henryhamster.github.io/writing/intro): Who I am and what I'm working on.

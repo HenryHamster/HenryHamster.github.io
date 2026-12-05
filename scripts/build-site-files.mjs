@@ -26,6 +26,8 @@ for (const file of (await readdir(dir)).filter((name) => name.endsWith('.md'))) 
     url: `${site}/writing/${slug}`,
     title: String(data.title ?? slug),
     summary: String(data.summary ?? '').trim(),
+    about: String(data.seoDescription ?? data.summary ?? '').trim().replace(/\s+/g, ' '),
+    dataset: data.datasetUrl ? String(data.datasetUrl) : '',
     date: String(data.date ?? ''),
   });
 }
@@ -61,6 +63,23 @@ await writeFile(
 ${items}
   </channel>
 </rss>
+`,
+);
+
+// llms.txt (llmstxt.org): a plain index of the site for AI assistants and their crawlers.
+const llmsLines = posts.map((post) => {
+  const data = post.dataset ? ` Data: ${post.dataset}` : '';
+  return `- [${post.title}](${post.url})${post.about ? `: ${post.about}` : ''}${data}`;
+});
+await writeFile(
+  path.join(root, 'public/llms.txt'),
+  `# Henry
+
+> Writing and results by Henry (Li-huan Shen, github.com/HenryHamster) on game solving, machine learning and training methods.
+
+## Posts
+
+${llmsLines.join('\n')}
 `,
 );
 

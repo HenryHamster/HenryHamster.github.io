@@ -20,6 +20,8 @@ keywords:
   - Goofspiel
   - OpenSpiel
   - game solver
+datasetUrl: 'https://github.com/HenryHamster/equilibria'
+datasetLicense: 'https://creativecommons.org/licenses/by/4.0/'
 ---
 Results of experimentation off solver research @ ICON Lab. Credits to Ryan Park, Prof. Negar Mehr, and Prof. David Fridovich-Keil.
 
