@@ -178,7 +178,8 @@ function parseWriteup(file: string, source: string): Writeup {
   const frontmatter = data as Frontmatter;
   const title = requiredString(frontmatter.title, 'title', file);
   const date = requiredString(frontmatter.date, 'date', file);
-  const summary = requiredString(frontmatter.summary, 'summary', file);
+  const summary =
+    typeof frontmatter.summary === 'string' ? frontmatter.summary.trim() : '';
 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
     throw new Error(`${file}: date must use YYYY-MM-DD`);

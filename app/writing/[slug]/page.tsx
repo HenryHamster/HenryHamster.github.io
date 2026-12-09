@@ -22,7 +22,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   const images = writeup.image ? [writeup.image] : [];
   const title = writeup.seoTitle ?? writeup.title;
-  const description = writeup.seoDescription ?? writeup.summary;
+  const description = writeup.seoDescription ?? (writeup.summary || undefined);
 
   return {
     title,
@@ -59,7 +59,7 @@ export default async function WriteupPage({ params }: PageProps) {
     '@type': 'TechArticle',
     headline: writeup.title,
     alternativeHeadline: writeup.seoTitle,
-    description: writeup.seoDescription ?? writeup.summary,
+    description: writeup.seoDescription ?? (writeup.summary || undefined),
     keywords: writeup.keywords.length ? writeup.keywords.join(', ') : undefined,
     url,
     mainEntityOfPage: url,
@@ -72,7 +72,7 @@ export default async function WriteupPage({ params }: PageProps) {
         '@context': 'https://schema.org',
         '@type': 'Dataset',
         name: writeup.seoTitle ?? writeup.title,
-        description: writeup.seoDescription ?? writeup.summary,
+        description: writeup.seoDescription ?? (writeup.summary || undefined),
         keywords: writeup.keywords.length ? writeup.keywords : undefined,
         url,
         sameAs: writeup.datasetUrl,
@@ -101,7 +101,9 @@ export default async function WriteupPage({ params }: PageProps) {
       <main className={`article-grid${hasToc ? '' : ' article-grid-single'}`}>
         <header className="article-header">
           <h1>{writeup.title}</h1>
-          <p className="article-summary">{writeup.summary}</p>
+          {writeup.summary ? (
+            <p className="article-summary">{writeup.summary}</p>
+          ) : null}
           {writeup.links.length ? (
             <div className="article-meta">
               {writeup.links.map((link, index) => (
