@@ -429,6 +429,25 @@ a:hover {
   color: var(--muted);
 }
 
+.demo .demo-past li {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 0;
+}
+
+.demo .demo-past li::before,
+.demo .demo-past li::marker {
+  content: none;
+}
+
+.demo .demo-past .demo-who {
+  flex: 0 0 auto;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
 .article-body figure.wide {
   width: min(960px, calc(100vw - 40px));
   margin-left: 50%;

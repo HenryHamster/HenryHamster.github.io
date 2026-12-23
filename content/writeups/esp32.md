@@ -20,6 +20,6 @@ esp32-titles
 
 ## Comparison
 
-Note: graph results are from simulated runs. The RR and stochastic rounding (SR) models above were trained on the ESP32 and score within 0.3% of their simulated runs on title text.
+Note: graph results are from simulated runs. RR and stochastic rounding (SR) models above were trained on the ESP32 and score within 0.3% of their simulated runs on title text.
 
 ![Validation bits per character over 7 days of board time for RR, SR and three fp32 methods](/images/uploads/36e497b5-b043-48d5-a9f8-b2e1dd88ea4e.png)

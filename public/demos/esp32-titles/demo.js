@@ -51,8 +51,11 @@ function mount(root) {
       await pause();
       const title = E.write(model, TOK, '2026-08', start.value.trim());
       if (out.textContent) {
-        const item = document.createElement('li');
-        item.textContent = out.dataset.model ? `${out.textContent} (${out.dataset.model})` : out.textContent;
+        const item = document.createElement('li'), text = document.createElement('span'), who = document.createElement('span');
+        text.textContent = out.textContent;
+        who.className = 'demo-who';
+        who.textContent = out.dataset.model ?? '';
+        item.append(text, who);
         past.prepend(item);
         while (past.children.length > 5) past.lastChild.remove();
       }
