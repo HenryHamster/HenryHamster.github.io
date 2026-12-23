@@ -337,6 +337,98 @@ a:hover {
   margin: 0 auto;
 }
 
+.demo {
+  margin: 0 0 1.45em;
+  padding: 18px 20px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial,
+    sans-serif;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.demo-title {
+  min-height: 3em;
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.demo form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.demo input {
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.demo .demo-model {
+  flex: 0 0 auto;
+  padding: 0 4px;
+  border-color: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.demo .demo-model:hover,
+.demo .demo-model:focus-visible {
+  color: var(--foreground);
+}
+
+.demo option {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.demo select,
+.demo input,
+.demo button {
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+}
+
+.demo button {
+  cursor: pointer;
+}
+
+.demo button:hover:not(:disabled) {
+  border-color: var(--foreground);
+}
+
+.demo button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+
+@media (max-width: 560px) {
+  .demo input {
+    flex-basis: 100%;
+  }
+}
+
+.demo-note {
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.demo .demo-past {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--muted);
+}
+
 .article-body figure.wide {
   width: min(960px, calc(100vw - 40px));
   margin-left: 50%;

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { DemoLoader } from '@/components/demo-loader';
 import { SiteHeader } from '@/components/site-header';
 import { TocSpy } from '@/components/toc-spy';
 import { feedAlternates, siteConfig } from '@/lib/site';
@@ -122,6 +123,7 @@ export default async function WriteupPage({ params }: PageProps) {
           className="article-body"
           dangerouslySetInnerHTML={{ __html: writeup.html }}
         />
+        {writeup.html.includes('data-demo=') ? <DemoLoader /> : null}
 
         {hasToc ? (
           <aside className="article-toc" aria-label="On this page">

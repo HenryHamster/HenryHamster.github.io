@@ -109,6 +109,17 @@ function createMarkdown() {
     return `<figure${className}><img src="${markdown.utils.escapeHtml(src)}" alt="${alt}" loading="lazy">${figcaption}</figure>`;
   };
 
+  // A fenced block tagged `demo` whose text is a folder name under public/demos/ becomes a live
+  // block: DemoLoader runs that folder's demo.js in it. In the writing desk it stays a code block.
+  const defaultFence = markdown.renderer.rules.fence!;
+  markdown.renderer.rules.fence = (tokens, index, options, env, renderer) => {
+    const name = tokens[index].content.trim();
+    if (tokens[index].info.trim() !== 'demo' || !/^[a-z0-9-]+$/.test(name)) {
+      return defaultFence(tokens, index, options, env, renderer);
+    }
+    return `<div class="demo" data-demo="${withBasePath(`/demos/${name}`)}"><noscript>This part runs a model in your browser and needs JavaScript.</noscript></div>\n`;
+  };
+
   markdown.renderer.rules.table_open = () =>
     '<div class="table-scroll"><table>\n';
   markdown.renderer.rules.table_close = () => '</table></div>\n';
