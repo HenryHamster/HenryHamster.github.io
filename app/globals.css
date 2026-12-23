@@ -448,6 +448,11 @@ a:hover {
   white-space: nowrap;
 }
 
+.article-body figure.small img {
+  max-width: min(320px, 100%);
+  margin: 0;
+}
+
 .article-body figure.wide {
   width: min(960px, calc(100vw - 40px));
   margin-left: 50%;

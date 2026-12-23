@@ -99,9 +99,9 @@ function createMarkdown() {
     const src = withBasePath(String(token.attrGet('src') ?? ''));
     const alt = markdown.utils.escapeHtml(token.content);
     const rawTitle = String(token.attrGet('title') ?? '');
-    const isWide = rawTitle.toLowerCase().startsWith('wide:');
-    const caption = isWide ? rawTitle.slice(5).trim() : rawTitle;
-    const className = isWide ? ' class="wide"' : '';
+    const size = /^(wide|small):/i.exec(rawTitle)?.[1].toLowerCase();   // "wide: caption" or "small: caption"
+    const caption = size ? rawTitle.slice(size.length + 1).trim() : rawTitle;
+    const className = size ? ` class="${size}"` : '';
     const figcaption = caption
       ? `<figcaption>${markdown.utils.escapeHtml(caption)}</figcaption>`
       : '';
