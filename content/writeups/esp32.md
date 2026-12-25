@@ -3,6 +3,7 @@ title: LM pre-training on an ESP32
 summary: 1.06M parameters on 2 MB of PSRAM using rotation rounding
 date: '2026-12-22'
 draft: false
+featured: true
 ---
 Board: ESP32-S3 (Adafruit Feather TFT), two 240 MHz cores, 2 MB of PSRAM, 4 MB of flash.
 
