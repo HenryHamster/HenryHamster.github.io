@@ -4,6 +4,7 @@
 
 ## Posts
 
+- [Escaping local minima in RL w/ goal-aware optimizers](https://henryhamster.github.io/writing/best-score): Less hyperparam tuning with modified Adam
 - [LM pre-training on an ESP32](https://henryhamster.github.io/writing/esp32): 1.06M parameters on 2 MB of PSRAM using rotation rounding
 - [Zero-state 2-bit training](https://henryhamster.github.io/writing/2bit): improving stochastic rounding
 - [KANs](https://henryhamster.github.io/writing/kan): Injecting physical priors into networks through linear projection.
