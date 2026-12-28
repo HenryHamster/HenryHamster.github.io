@@ -10,7 +10,7 @@ draft: false
 
 ## Intro / Background
 
-RL has a balance between exploration & exploitation. This is handled mainly through action noise, which shrinks as the policy settles into a minimum. However, many local minima are undesirable/degenerate, but can be easy for a policy to settle in. Preventing these undesirable minima generally requires hyperparam tuning/reward shaping to push the policy away, in a bit of a whack-a-mole situation. 
+RL has a balance between exploration & exploitation. This is handled mainly through action noise, which shrinks as the policy settles into a minimum. However, many local minima are undesirable/degenerate, but can be easy for a policy to settle in. Preventing these undesirable minima generally requires hyperparam tuning/reward shaping to push the policy away, in a bit of a whack-a-mole situation.
 
 When an optimal reward/behavior is known, we can quite obviously tell whether a policy is at a good minimum or not by observing the achieved reward. Therefore, we design an optimizer built for environments with the following assumptions: #1 we have access to a target reward #2 the target reward is RL achievable (i.e. random seeds can get there) #3 we can achieve a non-negligible percentage of the target reward in a bounded # of steps (in our experiment this is 2M steps).
 
@@ -61,6 +61,10 @@ DrM is also a similar reset method, but chooses reset strength based on # of ina
 -   Assumptions on environment as listed in intro (mainly RL feasibility of the target)
 -   Requires privileged knowledge of $x$. If it's too high, it can cull all learning. If it's too low, it's just Adam.
 -   Choice of $N$ affects performance. Spot ablation: 14/16 seeds reach $x$ with $N$ = 2M, 3/16 with 1M, and 8/16 with 4M. It probably makes a lot of sense to use some adjusting (e.g. exponential backoff) pattern for N based on performance, but such design is left up to the reader.
+-   Update: we tried a rule to replace N, reset when the score rises slower than its average since the last reset. It ties $N$ = 2M on HalfCheetah and on Walker2d (median 6,394, Adam 5,556), is worse on Spot (9/16 vs 14/16 seeds reach $x$), and fails on Pendulum.
+
+![Walker2d clip](/images/uploads/571069ea-94aa-4db4-9fbd-e35aa7b633c3.webp "small: Walker2d, a typical seed of each. Left: Adam. Right: ours without N.")
+
 -   All of these envs alr have known methods to deal with local minima (e.g. ending the run when Spot falls), ours just does it generally.
 -   Sim only
 
